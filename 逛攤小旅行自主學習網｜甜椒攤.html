@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>逛攤小旅行自主學習網｜甜椒攤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf2e1; --paper:#fbfdf6; --ink:#1d2a22; --muted:#56655a; --line:#cbd9c0;
+  --red:#d7302a; --orange:#ec7a17; --yellow:#f3c317; --green:#2f7d3c; --leaf:#1f5d3a;
+  --ok:#2f7d3c; --bad:#c42c26;
+  --hand:"LXGW WenKai TC","Kaiti TC","KaiTi",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#132019;--paper:#1c2c22;--ink:#eef3e6;--muted:#a9b8a8;--line:#31463a;--ok:#6cc27a;--bad:#ff7a70}
+}
+:root[data-theme="dark"]{--bg:#132019;--paper:#1c2c22;--ink:#eef3e6;--muted:#a9b8a8;--line:#31463a;--ok:#6cc27a;--bad:#ff7a70}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 48px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brand{font-family:var(--hand);font-size:26px;font-weight:700;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0}
+.stars{font-weight:700;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 14px;white-space:nowrap}
+h1,h2,h3{font-family:var(--hand);line-height:1.25;margin:0}
+.hero{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:12px 0 20px}
+.hero h1{font-size:clamp(38px,8vw,64px)}
+.hero p{color:var(--muted);margin:8px 0 0;max-width:34em}
+.pepperRow{display:flex;gap:2px}
+.pepperRow svg{width:52px;height:58px}
+.pepperRow svg:nth-child(odd){transform:rotate(-8deg)}
+.pepperRow svg:nth-child(even){transform:rotate(7deg) translateY(6px)}
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;position:relative}
+.path::before{content:"";position:absolute;left:31px;top:20px;bottom:20px;border-left:4px dashed var(--line)}
+.stop{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:14px 16px;position:relative}
+.stop:hover{border-color:var(--ink)}
+.dot{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;margin-left:-2px}
+.stop h3{font-size:22px}
+.stop small{display:block;color:var(--muted);font-size:15px}
+.stop .got{margin-left:auto;font-size:20px;white-space:nowrap;letter-spacing:2px}
+.badgeBox{margin-top:22px;padding:18px;border-radius:20px;border:2px dashed var(--line);text-align:center;color:var(--muted)}
+.badgeBox.on{border:3px solid var(--yellow);background:var(--paper);color:var(--ink)}
+.back{background:none;border:0;padding:6px 0;color:var(--muted);font-weight:700}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:22px}
+.stage h2{font-size:32px;margin:6px 0 4px}
+.stage .hint{color:var(--muted);margin:0 0 16px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.q{font-size:22px;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 16px;font-size:18px}
+.opt svg{width:40px;height:44px;flex:none}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.opt:disabled{cursor:default}
+.explain{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg);border-left:6px solid var(--green)}
+.explain.wrong{border-left-color:var(--bad)}
+.explain b{display:block;font-size:18px}
+.next{margin-top:16px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:12px 26px;font-weight:700;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{position:relative;min-height:190px;border:0;padding:0;background:none;perspective:900px;text-align:left}
+.flip .in{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.front{color:#fff}
+.front .w{font-family:var(--hand);font-size:44px;font-weight:700;line-height:1}
+.front .zh{font-size:20px;font-weight:700}
+.front .tap{font-size:14px;opacity:.9}
+.backf{background:var(--paper);border:2px solid var(--line);transform:rotateY(180deg);font-size:16px;line-height:1.55;justify-content:flex-start;gap:6px;overflow:auto}
+.backf strong{font-family:var(--hand);font-size:20px}
+.peppers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:560px){.peppers{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.pepperRow{order:-1}}
+.pbtn{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:10px 6px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pbtn svg{width:100%;max-width:120px;height:auto}
+.pbtn span{font-weight:700;font-size:15px;color:var(--muted)}
+.pbtn.ok{border-color:var(--ok)} .pbtn.no{border-color:var(--bad)}
+.pbtn .why{font-size:14px;font-weight:500;color:var(--ink);text-align:center;min-height:1.4em}
+.steps{display:flex;flex-wrap:wrap;gap:10px}
+.step{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700}
+.step.shake{animation:sh .35s;border-color:var(--bad)}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.done{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;counter-reset:s}
+.done li{counter-increment:s;display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--ok) 12%,var(--paper));border:2px solid var(--ok);border-radius:14px;padding:8px 12px}
+.done li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ok);color:var(--paper);display:grid;place-items:center;font-weight:900;flex:none}
+.done li small{color:var(--muted);display:block;font-weight:400}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:12px;color:var(--muted);text-align:center}
+.result{text-align:center;padding:10px 0}
+.result .big{font-size:54px;letter-spacing:6px}
+.result h2{font-size:34px}
+.cert{margin:16px auto 0;max-width:460px;border:4px double var(--yellow);border-radius:18px;padding:18px;background:var(--paper)}
+.cert h3{font-size:30px}
+.hero p.group{font-weight:700;color:var(--ink);margin-top:10px}
+.certName{font-family:var(--hand);font-size:40px;font-weight:700;margin:8px 0;padding-bottom:4px;border-bottom:2px solid var(--yellow);display:inline-block;min-width:60%}
+.nameForm{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:8px}
+.nameForm input{font:inherit;font-size:20px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.nameForm input:focus{outline:3px solid var(--orange);outline-offset:2px}
+.nameForm .next{margin-top:0}
+.err{color:var(--bad);font-weight:700;min-height:1.4em;margin:8px 0 0}
+.src{margin-top:26px;font-size:13px;color:var(--muted)}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="brand" id="homeBtn" aria-label="回到首頁">🫑 逛攤小旅行・甜椒攤</button>
+    <div class="stars" id="starCount" aria-live="polite">⭐ 0 / 15</div>
+  </header>
+  <main id="app"></main>
+  <p class="src">資料來源：農業部 食農教育資訊整合平臺〈蔬果界的彩虹－甜椒〉及臺灣農產地圖甜椒專區。<br><button class="reset" id="resetBtn">清除我的學習紀錄</button></p>
+</div>
+<script>
+// ---------- pepper drawing ----------
+function pepper(fill, o){
+  o=o||{};
+  var stem=o.dry?'#8a6b3c':'#3c7d2c';
+  var skew=o.bent?' transform="rotate(-14 50 60) skewX(10)"':'';
+  var s='<svg viewBox="0 0 100 110" aria-hidden="true"><g'+skew+'>';
+  s+='<path d="M50 24C28 18 13 33 16 57C18 83 30 101 42 99C46 98 48 93 50 93C52 93 54 98 58 99C70 101 82 83 84 57C87 33 72 18 50 24Z" fill="'+fill+'" stroke="rgba(0,0,0,.18)" stroke-width="2"/>';
+  s+='<path d="M50 30C46 50 46 74 50 92" stroke="rgba(0,0,0,.14)" stroke-width="3" fill="none"/>';
+  if(o.dull){s+='<path d="M50 24C28 18 13 33 16 57C18 83 30 101 42 99C46 98 48 93 50 93C52 93 54 98 58 99C70 101 82 83 84 57C87 33 72 18 50 24Z" fill="#7d7a6c" opacity=".45"/>';}
+  else{s+='<ellipse cx="32" cy="48" rx="5" ry="14" fill="#fff" opacity=".45"/>';}
+  if(o.wrinkle){s+='<path d="M24 50q6 4 0 9t0 9M74 46q-6 4 0 9t0 9M40 78q5 -4 10 0t10 0" stroke="rgba(0,0,0,.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/>';}
+  if(o.spot){s+='<circle cx="62" cy="58" r="6" fill="#6b4a22" opacity=".8"/><circle cx="36" cy="74" r="4" fill="#6b4a22" opacity=".7"/><circle cx="56" cy="80" r="3" fill="#6b4a22" opacity=".7"/>';}
+  s+='<ellipse cx="50" cy="25" rx="13" ry="5" fill="'+stem+'"/>';
+  s+='<path d="M50 24C50 14 54 8 62 5" stroke="'+stem+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  if(o.dry){s+='<path d="M44 22l-4 -3M56 22l4 -3" stroke="#5e4522" stroke-width="2"/>';}
+  return s+'</g></svg>';
+}
+var C={red:'#d7302a',orange:'#ec7a17',yellow:'#f3c317',green:'#2f7d3c',white:'#efeccf',lpurple:'#b48ac7',dpurple:'#4a2159'};
+
+// ---------- progress ----------
+var KEY='pepper-game-v1', best={};
+try{best=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){best={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(best));}catch(e){}}
+function total(){var t=0;for(var k in best)t+=best[k]||0;return t;}
+function setBest(id,st){if(!best[id]||st>best[id]){best[id]=st;save();}updateStars();}
+function updateStars(){document.getElementById('starCount').textContent='⭐ '+total()+' / 15';}
+function starStr(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);}
+
+var app=document.getElementById('app');
+function h(html){app.innerHTML=html;window.scrollTo(0,0);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+// ---------- stations ----------
+var STATIONS=[
+ {id:'learn',color:C.green,title:'六何法知識站',sub:'先翻開 6 張卡片，把甜椒認識一遍',run:learn},
+ {id:'color',color:C.orange,title:'顏色變變變',sub:'甜椒小時候和長大後是什麼顏色？',run:function(){quiz('color','顏色變變變','看看甜椒怎麼「換衣服」。',QCOLOR);}},
+ {id:'detect',color:C.red,title:'挑椒小偵探',sub:'從 4 顆甜椒裡找出最新鮮的一顆',run:detective},
+ {id:'order',color:'#b8900a',title:'從種子到餐桌',sub:'把甜椒的旅程排出正確順序',run:ordering},
+ {id:'final',color:C.leaf,title:'甜椒大挑戰',sub:'產地、季節、營養、安全綜合題',run:function(){quiz('final','甜椒大挑戰','最後一關！答完就能拿到甜椒小達人證書。',QFINAL);}}
+];
+
+function home(){
+  var list=STATIONS.map(function(s,i){
+    var n=best[s.id]||0;
+    return '<li><button class="stop" data-i="'+i+'"><span class="dot" style="background:'+s.color+'">'+(i+1)+'</span><span><h3>'+s.title+'</h3><small>'+s.sub+'</small></span><span class="got" aria-label="'+n+' 顆星">'+starStr(n)+'</span></button></li>';
+  }).join('');
+  var all=STATIONS.every(function(s){return best[s.id];});
+  h('<section class="hero"><div><h1>逛攤小旅行<br>甜椒攤</h1><p>歡迎光臨甜椒攤！紅、黃、綠的甜椒，其實是同一個家族。照著攤位路線一站一站逛，每站最多拿 3 顆星，全部逛完就能領取證書。</p><p class="group">第 1 組｜組員：曾智璿、黃思瑾、林咨妤</p></div><div class="pepperRow">'+pepper(C.green)+pepper(C.yellow)+pepper(C.orange)+pepper(C.red)+'</div></section>'
+   +'<ol class="path">'+list+'</ol>'
+   +'<div class="badgeBox'+(all?' on':'')+'">'+(all?'🏅 你已完成全部關卡！<br><button class="next" id="certBtn">看我的證書</button>':'完成全部 5 關，就能解鎖「甜椒小達人」證書 🏅')+'</div>');
+  app.querySelectorAll('.stop').forEach(function(b){b.onclick=function(){STATIONS[+b.dataset.i].run();};});
+  var cb=document.getElementById('certBtn'); if(cb) cb.onclick=cert;
+}
+function backBtn(){return '<button class="back" onclick="home()">← 回路線圖</button>';}
+
+// ---------- 1. learn ----------
+var LEARN=[
+ ['Who','誰？',C.green,'<strong>誰種的？</strong>南投、雲林、嘉義的農友。南投信義鄉、仁愛鄉種得最多。<br><strong>它的親戚？</strong>甜椒和辣椒都是「茄科番椒屬」，合稱番椒，甜椒就是不會辣的表兄弟！'],
+ ['When','什麼時候？',C.orange,'<strong>一年四季都有！</strong>最盛產是 <b>12 月到隔年 5 月</b>。<br>種子先在育苗盤長 4～6 週，再搬到田裡種。'],
+ ['Where','在哪裡？','#b8900a','<strong>夏天看南投，秋冬看雲嘉。</strong><br>甜椒怕熱、愛涼爽，所以夏天要到山上的南投種；天氣變涼，就換雲林、嘉義登場。'],
+ ['Why','為什麼？',C.red,'<strong>為什麼顏色那麼多？</strong>不是染色！是「長大程度」不同。紅、黃、橙甜椒小時候都是綠色，熟了才變色，就像香蕉由綠變黃。'],
+ ['How','怎麼種？',C.leaf,'<strong>① 育苗 → ② 整地（常和水稻輪流種）→ ③ 蓋稻草或塑膠布、立支柱 → ④ 採收</strong><br>青椒在綠熟期採，彩椒要等完全變色才採。'],
+ ['What','是什麼？','#6b3b7a','<strong>我們吃的是它的「果實」。</strong>又叫「彩椒」，英文 Sweet pepper。水分 90% 以上，維生素 C 很多，一天 2 個就夠！']
+];
+function learn(){
+  var opened={};
+  var cards=LEARN.map(function(c,i){
+    return '<button class="flip" data-i="'+i+'" aria-label="'+c[0]+' '+c[1]+'，點一下翻面"><div class="in"><div class="face front" style="background:'+c[2]+'"><span class="w">'+c[0]+'</span><span><span class="zh">'+c[1]+'</span><br><span class="tap">點我翻面</span></span></div><div class="face backf">'+c[3]+'</div></div></button>';
+  }).join('');
+  h(backBtn()+'<section class="stage"><h2>六何法知識站</h2><p class="hint">把 6 張卡片都翻開讀一讀，就能拿到 3 顆星。<span id="lc">已讀 0 / 6</span></p><div class="cards">'+cards+'</div><div id="lend"></div></section>');
+  app.querySelectorAll('.flip').forEach(function(b){b.onclick=function(){
+    b.classList.toggle('open'); opened[b.dataset.i]=1;
+    var n=Object.keys(opened).length; document.getElementById('lc').textContent='已讀 '+n+' / 6';
+    if(n===6&&!document.getElementById('lend').innerHTML){setBest('learn',3);
+      document.getElementById('lend').innerHTML='<div class="explain"><b>全部讀完了！⭐⭐⭐</b>接下來去「顏色變變變」考考自己吧。</div><button class="next" onclick="STATIONS[1].run()">下一關：顏色變變變</button>';}
+  };});
+}
+
+// ---------- quiz engine ----------
+var QCOLOR=[
+ {q:'紅色甜椒「小時候」是什麼顏色？',o:[['綠色',C.green],['紅色',C.red],['白色',C.white]],a:0,e:'常見的紅、黃、橙甜椒，還沒成熟時都是綠色，熟了才變色。'},
+ {q:'白色甜椒長大以後，多半會變成什麼顏色？',o:[['橘色或黃色',C.orange],['藍色','#3b6fc4'],['綠色',C.green]],a:0,e:'白色甜椒是還沒熟的樣子，成熟後多會轉成橘色或黃色。'},
+ {q:'淡紫色的甜椒長大後會變成？',o:[['深紫色',C.dpurple],['白色',C.white],['黃色',C.yellow]],a:0,e:'紫色系甜椒小時候是淡紫色，成熟後顏色變得更深。'},
+ {q:'青椒的椒味為什麼比較重？',o:[['因為還沒有成熟',C.green],['因為加了辣椒',C.red],['因為曬太多太陽',C.yellow]],a:0,e:'青椒是還沒轉色就採下來的果實，所以椒味重；成熟的彩椒反而帶點甜。'},
+ {q:'哪一種比較適合生吃、做涼拌？',o:[['彩色甜椒',C.orange],['青椒',C.green]],a:0,e:'彩色甜椒適合生吃；青椒比較適合煮熟、快炒。'}
+];
+var QFINAL=[
+ {q:'甜椒和下面哪一個是「親戚」？',o:[['辣椒'],['小黃瓜'],['高麗菜']],a:0,e:'甜椒和辣椒都屬於茄科番椒屬，合稱「番椒」。'},
+ {q:'夏天的甜椒主要從哪裡來？',o:[['南投'],['屏東'],['臺北']],a:0,e:'甜椒怕熱，夏天主要在南投種植，南投的產量占全國 30% 以上。'},
+ {q:'秋冬的甜椒主要產地是？',o:[['雲林、嘉義'],['花蓮、臺東'],['宜蘭、基隆']],a:0,e:'天氣涼了，雲林和嘉義就成為主要產地。'},
+ {q:'甜椒最盛產的季節是？',o:[['12 月到隔年 5 月'],['只有 7、8 月'],['只有過年那週']],a:0,e:'甜椒一年四季都有，但 12 月到隔年 5 月最多。'},
+ {q:'一天大約吃幾個甜椒，維生素 C 就夠了？',o:[['1 顆的一半'],['2 個'],['10 個']],a:1,e:'甜椒的維生素 C 非常多，一天吃 2 個就能滿足一天所需。'},
+ {q:'哪一色的甜椒「膳食纖維」最多，可以幫助排便？',o:[['綠色（青椒）',C.green],['紅色',C.red],['黃色',C.yellow]],a:0,e:'青椒的膳食纖維最多，也含有較多維生素 B 群。'},
+ {q:'涼拌紅椒時，加一點什麼能幫忙吸收營養？',o:[['一點好油，例如橄欖油'],['很多糖'],['冰塊']],a:0,e:'紅椒的維生素 A 要搭配一點油脂，身體才比較好吸收。'},
+ {q:'料理甜椒前，正確的清洗方式是？',o:[['先去蒂，再仔細清洗表面'],['不用洗，直接切'],['泡在清潔劑裡']],a:0,e:'記得先把蒂頭去掉，再把果實表面仔細洗乾淨。'}
+];
+function quiz(id,title,hint,QS){
+  var qs=shuffle(QS).map(function(x){var idx=shuffle(x.o.map(function(_,i){return i;}));return {q:x.q,e:x.e,o:idx.map(function(i){return x.o[i];}),a:idx.indexOf(x.a)};});
+  var i=0,score=0;
+  function show(){
+    var x=qs[i];
+    h(backBtn()+'<section class="stage panel"><div class="bar"><i style="width:'+(i/qs.length*100)+'%"></i></div><h2>'+title+'</h2><p class="hint">'+hint+' 第 '+(i+1)+' / '+qs.length+' 題</p><p class="q">'+x.q+'</p><div class="opts">'+
+      x.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+(o[1]?pepper(o[1]):'')+'<span>'+o[0]+'</span></button>';}).join('')+'</div><div id="fb" aria-live="polite"></div></section>');
+    app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+      var k=+b.dataset.k, right=k===x.a; if(right)score++;
+      app.querySelectorAll('.opt').forEach(function(bb){bb.disabled=true;if(+bb.dataset.k===x.a)bb.classList.add('ok');});
+      if(!right)b.classList.add('no');
+      document.getElementById('fb').innerHTML='<div class="explain'+(right?'':' wrong')+'"><b>'+(right?'答對了！':'差一點！正確答案是「'+x.o[x.a][0]+'」')+'</b>'+x.e+'</div><button class="next" id="nx">'+(i<qs.length-1?'下一題':'看成績')+'</button>';
+      var nx=document.getElementById('nx'); nx.focus(); nx.onclick=function(){i++; if(i<qs.length)show(); else finish(id,score,qs.length);};
+    };});
+  }
+  show();
+}
+function finish(id,score,n){
+  var r=score/n, st=r>=0.9?3:r>=0.6?2:1; setBest(id,st);
+  var msg=st===3?'太厲害了，全都懂了！':st===2?'很不錯！再玩一次就能拿滿星。':'沒關係，回知識站複習一下再挑戰！';
+  var idx=STATIONS.findIndex(function(s){return s.id===id;}), nxt=STATIONS[idx+1];
+  h(backBtn()+'<section class="panel result"><div class="big" aria-label="'+st+' 顆星">'+starStr(st)+'</div><h2>答對 '+score+' / '+n+' 題</h2><p>'+msg+'</p><button class="next" id="again">再玩一次</button> '+(nxt?'<button class="next" id="go">下一關：'+nxt.title+'</button>':'<button class="next" id="go">回路線圖</button>')+'</section>');
+  document.getElementById('again').onclick=function(){STATIONS[idx].run();};
+  document.getElementById('go').onclick=function(){nxt?nxt.run():home();};
+}
+
+// ---------- 2. detective ----------
+var FLAWS=[
+ {o:{dry:1},t:'蒂頭乾枯了，不新鮮'},
+ {o:{wrinkle:1},t:'表皮皺皺的，不夠飽滿'},
+ {o:{spot:1},t:'表面有斑點雜色'},
+ {o:{dull:1},t:'顏色暗沉、沒有光澤'},
+ {o:{bent:1},t:'形狀歪歪的，不端正'}
+];
+function detective(){
+  var round=0,score=0,cols=shuffle([C.red,C.yellow,C.orange,C.green]);
+  function show(){
+    var col=cols[round], bad=shuffle(FLAWS).slice(0,3), good=Math.floor(Math.random()*4), items=[], b=0;
+    for(var k=0;k<4;k++){items.push(k===good?{o:{},t:'蒂頭青綠、飽滿端正、光滑有光澤',good:1}:bad[b++]);}
+    h(backBtn()+'<section class="stage panel"><div class="bar"><i style="width:'+(round/3*100)+'%"></i></div><h2>挑椒小偵探</h2><p class="hint">第 '+(round+1)+' / 3 回合：哪一顆甜椒最新鮮？仔細看蒂頭、表皮和顏色！</p><div class="peppers">'+
+      items.map(function(it,k){return '<button class="pbtn" data-k="'+k+'" aria-label="甜椒 '+'ABCD'[k]+'">'+pepper(col,it.o)+'<span>'+'ABCD'[k]+'</span><span class="why"></span></button>';}).join('')+'</div><div id="fb" aria-live="polite"></div></section>');
+    app.querySelectorAll('.pbtn').forEach(function(btn){btn.onclick=function(){
+      var k=+btn.dataset.k,right=k===good; if(right)score++;
+      app.querySelectorAll('.pbtn').forEach(function(bb){var j=+bb.dataset.k;bb.disabled=true;bb.classList.add(j===good?'ok':'no');bb.querySelector('.why').textContent=items[j].t;});
+      document.getElementById('fb').innerHTML='<div class="explain'+(right?'':' wrong')+'"><b>'+(right?'偵探眼力一流！':'差一點！最新鮮的是 '+'ABCD'[good])+'</b>好甜椒的線索：果形端正飽滿、皮薄肉厚、蒂頭沒有枯萎、果面平滑、顏色鮮明有光澤。</div><button class="next" id="nx">'+(round<2?'下一回合':'看成績')+'</button>';
+      var nx=document.getElementById('nx'); nx.focus(); nx.onclick=function(){round++; if(round<3)show(); else finish('detect',score,3);};
+    };});
+  }
+  show();
+}
+
+// ---------- 3. ordering ----------
+var STEPS=[
+ ['播種育苗','在育苗盤裡長 4～6 週'],
+ ['整地','常和水稻輪流種，讓土地休息'],
+ ['覆蓋與立支柱','鋪稻草或塑膠布，再立支柱防倒'],
+ ['採收','青椒綠熟期採，彩椒完全變色才採'],
+ ['去蒂清洗','先去掉蒂頭，再仔細洗乾淨'],
+ ['上桌享用','青椒快炒、彩椒涼拌都好吃']
+];
+function ordering(){
+  var got=0,miss=0,pool=shuffle(STEPS.map(function(_,i){return i;}));
+  function draw(){
+    var done=STEPS.slice(0,got).map(function(s){return '<li><span>'+s[0]+'<small>'+s[1]+'</small></span></li>';}).join('');
+    var left=pool.filter(function(i){return i>=got;});
+    h(backBtn()+'<section class="stage panel"><div class="bar"><i style="width:'+(got/6*100)+'%"></i></div><h2>從種子到餐桌</h2><p class="hint">依照順序點選甜椒的旅程。答錯 '+miss+' 次</p><ol class="done">'+(done||'')+'</ol>'+(got<6?'<p class="q">第 '+(got+1)+' 步是什麼？</p><div class="steps">'+left.map(function(i){return '<button class="step" data-i="'+i+'">'+STEPS[i][0]+'</button>';}).join('')+'</div>':'')+'</section>');
+    app.querySelectorAll('.step').forEach(function(b){b.onclick=function(){
+      if(+b.dataset.i===got){got++; if(got===6){var st=miss===0?3:miss<=2?2:1;setBest('order',st);draw();
+          app.querySelector('.stage').insertAdjacentHTML('beforeend','<div class="explain"><b>旅程完成！'+starStr(st)+'</b>甜椒從一顆種子，經過農友照顧、採收，再由我們洗乾淨，才能變成餐桌上的美食。</div><button class="next" id="again">再玩一次</button> <button class="next" id="go">下一關：甜椒大挑戰</button>');
+          document.getElementById('again').onclick=ordering; document.getElementById('go').onclick=function(){STATIONS[4].run();};
+        } else draw();}
+      else{miss++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); app.querySelector('.hint').textContent='依照順序點選甜椒的旅程。答錯 '+miss+' 次';}
+    };});
+  }
+  draw();
+}
+
+// ---------- certificate ----------
+var NAME_KEY='pepper-game-name';
+function getName(){try{return localStorage.getItem(NAME_KEY)||'';}catch(e){return '';}}
+function setName(n){try{localStorage.setItem(NAME_KEY,n);}catch(e){}}
+var certName=getName();
+function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function cert(editing){
+  var peppers='<div class="pepperRow" style="justify-content:center">'+pepper(C.green)+pepper(C.yellow)+pepper(C.orange)+pepper(C.red)+'</div>';
+  if(!certName||editing){
+    h(backBtn()+'<section class="panel result">'+peppers+'<h2>你的證書快好了！</h2><p>請輸入要印在證書上的名字：</p><form id="nameForm" class="nameForm"><input id="nameIn" type="text" maxlength="12" placeholder="例如：王小明" value="'+esc(certName)+'" autocomplete="off"><button class="next" type="submit">領取證書</button></form><p id="nameErr" class="err" aria-live="polite"></p></section>');
+    var inp=document.getElementById('nameIn'), err=document.getElementById('nameErr');
+    inp.focus(); inp.oninput=function(){err.textContent='';};
+    document.getElementById('nameForm').onsubmit=function(ev){ev.preventDefault();
+      var v=inp.value.trim(); if(!v){err.textContent='請先輸入名字喔！';inp.focus();return;}
+      certName=v; setName(v); cert();};
+    return;
+  }
+  var t=total();
+  h(backBtn()+'<section class="panel result">'+peppers+'<div class="cert"><h3>🏅 甜椒小達人</h3><p class="certName">'+esc(certName)+'</p><p>恭喜你逛完甜椒攤全部 5 站，共獲得 <b>'+t+'</b> 顆星！</p><p>你已經知道甜椒是誰種的、何時何地生產、為什麼會變色、怎麼種出來，以及怎麼挑、怎麼洗、怎麼吃。</p></div>'
+    +(t<15?'<p class="hint" style="margin-top:14px">想拿滿 15 顆星？回路線圖再挑戰沒拿滿的關卡吧！</p>':'<p class="hint" style="margin-top:14px">⭐ 15 顆星全拿滿，你是最強的甜椒達人！</p>')
+    +'<button class="reset" id="editName">修改名字</button></section>');
+  document.getElementById('editName').onclick=function(){cert(true);};
+}
+
+document.getElementById('homeBtn').onclick=home;
+document.getElementById('resetBtn').onclick=function(){if(confirm('確定要清除所有星星紀錄嗎？')){best={};save();certName='';try{localStorage.removeItem(NAME_KEY);}catch(e){}updateStars();home();}};
+updateStars(); home();
+</script>
+</body>
+</html>
